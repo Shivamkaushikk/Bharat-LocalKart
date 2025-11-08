@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* India-inspired color palette */
+    --background: 39 100% 98%;
+    --foreground: 24 24% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 24 24% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 24% 15%;
+
+    /* Saffron orange - primary brand color */
+    --primary: 24 95% 53%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 28 100% 85%;
+    
+    /* Forest green - secondary color for success/verification */
+    --secondary: 142 76% 28%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-light: 142 50% 85%;
+
+    /* Warm terracotta accent */
+    --accent: 16 78% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Muted warm tones */
+    --muted: 36 33% 94%;
+    --muted-foreground: 24 16% 45%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 36 28% 88%;
+    --input: 36 28% 88%;
+    --ring: 24 95% 53%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(24 95% 53%) 0%, hsl(16 78% 58%) 100%);
+    --gradient-warm: linear-gradient(180deg, hsl(39 100% 98%) 0%, hsl(36 33% 94%) 100%);
+    
+    /* Shadows */
+    --shadow-card: 0 2px 8px hsl(24 30% 10% / 0.08);
+    --shadow-hover: 0 4px 16px hsl(24 30% 10% / 0.12);
+    --shadow-active: 0 8px 24px hsl(24 95% 53% / 0.2);
+
+    /* Animation */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 24 24% 15%;
+    --sidebar-primary: 24 95% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 36 33% 94%;
+    --sidebar-accent-foreground: 24 24% 15%;
+    --sidebar-border: 36 28% 88%;
+    --sidebar-ring: 24 95% 53%;
+  }
+
+  .dark {
+    --background: 24 24% 10%;
+    --foreground: 39 100% 98%;
+
+    --card: 24 20% 14%;
+    --card-foreground: 39 100% 98%;
+
+    --popover: 24 20% 14%;
+    --popover-foreground: 39 100% 98%;
+
+    --primary: 24 95% 53%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 28 100% 85%;
+
+    --secondary: 142 76% 35%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-light: 142 50% 85%;
+
+    --accent: 16 78% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    --muted: 24 18% 18%;
+    --muted-foreground: 36 20% 65%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 24 18% 22%;
+    --input: 24 18% 22%;
+    --ring: 24 95% 53%;
+
+    --sidebar-background: 24 20% 12%;
+    --sidebar-foreground: 39 100% 98%;
+    --sidebar-primary: 24 95% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 24 18% 18%;
+    --sidebar-accent-foreground: 39 100% 98%;
+    --sidebar-border: 24 18% 22%;
+    --sidebar-ring: 24 95% 53%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'liga', 'kern';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Enhanced card styles */
+  .card-hover {
+    transition: var(--transition-smooth);
+  }
+  
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  /* Smooth animations */
+  * {
+    transition: background-color 0.2s ease;
+  }
+}
